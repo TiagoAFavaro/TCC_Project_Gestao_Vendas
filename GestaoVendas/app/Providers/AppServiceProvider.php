@@ -13,7 +13,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(\Illuminate\Foundation\Console\ServeCommand::class, function ($app) {
+            return new \App\Console\Commands\ServeCommand;
+        });
     }
 
     /**
